@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var Theme = window.WeenasTheme;
+  var Theme = window.YingwanTheme;
   var lang = document.documentElement.lang.indexOf("zh") === 0 ? "zh" : "en";
 
   var THEME_TEXT = {

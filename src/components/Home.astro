@@ -9,6 +9,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props;
 const t = UI[lang];
+const siteName = SITE.name[lang];
 const path = LANGS[lang].path;
 const other = t.switchTo;
 const abs = (p: string) => new URL(p, SITE.url).href;
@@ -20,16 +21,15 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": org,
-      name: SITE.name,
+      name: siteName,
       url: abs("/"),
       logo: abs(SITE.logo),
       email: SITE.email,
-      sameAs: [SITE.github],
     },
     {
       "@type": "WebSite",
       "@id": `${abs(path)}#website`,
-      name: SITE.name,
+      name: siteName,
       url: abs(path),
       inLanguage: LANGS[lang].hreflang,
       publisher: { "@id": org },
@@ -73,15 +73,14 @@ const jsonLd = {
 >
   <header class="site-header">
     <div class="container header-inner">
-      <a href={path} class="brand" aria-label={SITE.name}>
-        <img class="brand-icon logo-light" src="/brand-assets/svg/weenas-symbol.svg" alt="" width="38" height="32">
-        <img class="brand-icon logo-dark" src="/brand-assets/svg/weenas-symbol-reverse.svg" alt="" width="38" height="32">
-        <span>{SITE.name}</span>
+      <a href={path} class="brand" aria-label={siteName}>
+        <img class="brand-icon logo-light" src="/brand-assets/svg/yingwan-symbol.svg" alt="" width="38" height="32">
+        <img class="brand-icon logo-dark" src="/brand-assets/svg/yingwan-symbol-reverse.svg" alt="" width="38" height="32">
+        <span>{siteName}</span>
       </a>
 
       <nav class="nav" aria-label={t.navLabel}>
         <a href="#projects">{t.navProjects}</a>
-        <a class="github-link" href={SITE.github}>GitHub</a>
       </nav>
 
       <div class="header-actions">
@@ -123,14 +122,12 @@ const jsonLd = {
                 </ul>
                 <div class="project-actions">
                   <a class="btn btn-primary" href={pt.url}>{pt.labels.site}</a>
-                  {p.source && pt.labels.source && <a class="btn btn-ghost" href={p.source}>{pt.labels.source}</a>}
                   {p.download && pt.labels.download && <a class="btn btn-ghost" href={p.download}>{pt.labels.download}</a>}
                 </div>
               </article>
             );
           })}
 
-          <div class="project project-more">{t.more}</div>
         </div>
       </div>
     </section>
@@ -138,10 +135,9 @@ const jsonLd = {
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year">{new Date().getFullYear()}</span> {SITE.name}. {t.rights}</p>
+      <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteName}. {t.rights}</p>
       <div class="footer-links">
         <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
-        <a href={SITE.github}>GitHub</a>
       </div>
     </div>
   </footer>

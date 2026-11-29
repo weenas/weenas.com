@@ -34,7 +34,7 @@ const others = (Object.keys(LANGS) as Lang[]).filter((l) => l !== lang);
 <link rel="sitemap" href="/sitemap.xml">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content={SITE.name}>
+<meta property="og:site_name" content={SITE.name[lang]}>
 <meta property="og:url" content={canonical}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={ogDescription}>

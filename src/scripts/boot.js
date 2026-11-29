@@ -39,7 +39,7 @@
     else if (media.addListener) media.addListener(onSystemChange);
   }
 
-  window.WeenasTheme = {
+  window.YingwanTheme = {
     get: function () { return pref; },
     set: function (next) {
       pref = PREFS.indexOf(next) >= 0 ? next : "auto";
@@ -60,7 +60,7 @@
 
 /*
  * Each language has its own page: English at /, Chinese under /zh/ (as on
- * castbay.weenas.com). English pages send visitors who prefer Chinese (chosen
+ * castbay.yingwan.net). English pages send visitors who prefer Chinese (chosen
  * with the language link, or else their browser's language) to the Chinese
  * page; choosing English with the link is remembered.
  */

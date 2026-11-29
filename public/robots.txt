@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://weenas.com/sitemap.xml
+Sitemap: https://yingwan.net/sitemap.xml
