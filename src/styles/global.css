@@ -257,17 +257,6 @@ html:not([data-theme]) .theme-toggle { display: none; }
 .btn-ghost { color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { color: var(--primary); border-color: var(--primary); }
 
-.project-more {
-  align-items: center;
-  justify-content: center;
-  min-height: 120px;
-  color: var(--muted);
-  background: transparent;
-  border-style: dashed;
-  box-shadow: none;
-}
-.project-more:hover { transform: none; border-color: var(--border); }
-
 /* Footer */
 .site-footer {
   padding: 28px 0;
