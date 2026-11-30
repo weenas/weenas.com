@@ -17,16 +17,18 @@ const lang = props.lang;
   <Seo {...props} />
   <meta name="theme-color" content={SITE.themeColor}>
 
-  <link rel="icon" href="/brand-assets/favicon/favicon.ico?v=3" sizes="any" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="/brand-assets/favicon/favicon-dark.ico?v=3" sizes="any" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="/brand-assets/favicon/favicon.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="/brand-assets/favicon/favicon-dark.svg?v=3" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="/brand-assets/favicon/favicon-32.png?v=3" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="/brand-assets/favicon/favicon-dark-32.png?v=3" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="/brand-assets/favicon/favicon-16.png?v=3" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="/brand-assets/favicon/favicon-dark-16.png?v=3" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)">
-  <link rel="apple-touch-icon" href="/brand-assets/favicon/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href={lang === "zh" ? "/brand-assets/favicon/site-zh.webmanifest" : "/brand-assets/favicon/site.webmanifest"}>
+  <link rel="icon" href="/brand-assets/web/favicon.ico?v=4" sizes="any" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/brand-assets/web/favicon-dark.ico?v=4" sizes="any" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/brand-assets/svg/yingwan-brand-light.svg?v=4" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/brand-assets/svg/yingwan-brand-dark.svg?v=4" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/brand-assets/png/yingwan-brand-light/yingwan-brand-light-32.png?v=4" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/brand-assets/png/yingwan-brand-dark/yingwan-brand-dark-32.png?v=4" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/brand-assets/png/yingwan-brand-light/yingwan-brand-light-16.png?v=4" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/brand-assets/png/yingwan-brand-dark/yingwan-brand-dark-16.png?v=4" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/brand-assets/png/yingwan-brand-light/yingwan-brand-light-48.png?v=4" type="image/png" sizes="48x48" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/brand-assets/png/yingwan-brand-dark/yingwan-brand-dark-48.png?v=4" type="image/png" sizes="48x48" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="/brand-assets/web/apple-touch-icon-180.png" sizes="180x180">
+  <link rel="manifest" href={lang === "zh" ? "/brand-assets/web/site-zh.webmanifest" : "/brand-assets/web/site.webmanifest"}>
 
   <!-- Inline and blocking: sets the theme and language redirect before the first paint. -->
   <script is:inline set:html={boot} />

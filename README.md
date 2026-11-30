@@ -24,7 +24,7 @@ src/styles/global.css      样式（构建时内联进页面）
 src/scripts/boot.js        主题与语言跳转，内联在 <head> 中执行，避免闪烁
 src/scripts/main.js        主题按钮等交互
 public/                    原样发布的静态文件：
-  brand-assets/            Weenas Logo（SVG 母版与 PNG 导出）、favicon 与品牌说明
+  brand-assets/            映湾 Logo 全套 SVG/PNG、网页图标、PWA 图标与使用说明
   assets/img/og-image.png  社交分享图（1200×630）
   assets/img/projects/     各项目图标（castbay-light/-dark.svg 取自 AndroPlay 仓库 branding/castbay-signal-final/symbol-light/-dark.svg）
   robots.txt               搜索引擎抓取说明
