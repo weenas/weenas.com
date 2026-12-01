@@ -107,7 +107,7 @@ const jsonLd = {
             return (
               <article class="project">
                 <div class="project-head">
-                  <div class="project-logo" style={`--logo-bg: ${p.tile.light}; --logo-bg-dark: ${p.tile.dark}`}>
+                  <div class={`project-logo project-logo--${p.id}`} style={`--logo-bg: ${p.tile.light}; --logo-bg-dark: ${p.tile.dark}`}>
                     <img class="logo-light" src={p.icon.light} alt={pt.name} width="48" height="48" loading="lazy">
                     <img class="logo-dark" src={p.icon.dark} alt={pt.name} width="48" height="48" loading="lazy">
                   </div>
