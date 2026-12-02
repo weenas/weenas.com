@@ -282,3 +282,13 @@ html:not([data-theme]) .theme-toggle { display: none; }
 .not-found .hero-logo { width: 180px; height: 180px; margin: 0 auto 24px; }
 .not-found .lead { margin-bottom: 28px; }
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+
+/* Legal pages */
+.legal { max-width: 760px; padding-top: 48px; padding-bottom: 96px; }
+.legal h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.02em; }
+.legal-updated { color: var(--muted); font-size: .875rem; margin-bottom: 32px; }
+.legal h2 { font-size: 1.25rem; margin: 2em 0 .6em; }
+.legal ul { margin: 0 0 1em; padding-left: 1.25em; }
+.legal li { margin-bottom: .35em; }
+.legal-back { margin-top: 48px; }

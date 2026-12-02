@@ -1,0 +1,79 @@
+---
+// Shared layout for the legal pages: /privacy, /terms and their /zh/ versions.
+import Base from "../layouts/Base.astro";
+import { LANGS, SITE, UI, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  otherPath: string;
+  updated: string;
+}
+
+const { lang, title, description, path, otherPath, updated } = Astro.props;
+const t = UI[lang];
+const siteName = SITE.name[lang];
+const other = t.switchTo;
+const abs = (p: string) => new URL(p, SITE.url).href;
+const org = `${SITE.url}/#organization`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${abs(path)}#webpage`,
+  url: abs(path),
+  name: title,
+  description,
+  inLanguage: LANGS[lang].hreflang,
+  dateModified: updated,
+  publisher: { "@id": org },
+};
+---
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  ogImageAlt={t.ogImageAlt}
+  path={path}
+  alternates
+  alternatePaths={{ [lang]: path, [other]: otherPath }}
+  jsonLd={jsonLd}
+>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href={LANGS[lang].path} class="brand" aria-label={siteName}>
+        <img class="brand-icon logo-light" src="/brand-assets/svg/yingwan-brand-light.svg" alt="" width="32" height="38">
+        <img class="brand-icon logo-dark" src="/brand-assets/svg/yingwan-brand-dark.svg" alt="" width="32" height="38">
+        <span>{siteName}</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button"></button>
+        <a class="lang-toggle" href={otherPath} hreflang={LANGS[other].hreflang} lang={LANGS[other].hreflang} data-lang-link={other}>{t.switchLabel}</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container legal">
+      <h1>{title}</h1>
+      <p class="legal-updated">{t.legalUpdated}{updated}</p>
+      <slot />
+      <p class="legal-back"><a href={LANGS[lang].path}>{t.backHome}</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteName}. {t.rights}</p>
+      <div class="footer-links">
+        <a href={lang === "zh" ? "/zh/privacy/" : "/privacy/"}>{t.privacy}</a>
+        <a href={lang === "zh" ? "/zh/terms/" : "/terms/"}>{t.terms}</a>
+        <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.js"></script>
+</Base>
