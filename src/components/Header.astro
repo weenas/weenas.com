@@ -1,0 +1,35 @@
+---
+// Shared site header, used by the homepage and the legal pages alike.
+// `otherPath` is this page's URL in the other language (the other homepage,
+// or the counterpart legal page). The Projects link always points at the
+// homepage's projects section, so it works from every page.
+import { LANGS, SITE, UI, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+  otherPath: string;
+}
+
+const { lang, otherPath } = Astro.props;
+const t = UI[lang];
+const siteName = SITE.name[lang];
+const other = t.switchTo;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={LANGS[lang].path} class="brand" aria-label={siteName}>
+      <img class="brand-icon logo-light" src="/brand-assets/svg/yingwan-brand-light.svg" alt="" width="32" height="38">
+      <img class="brand-icon logo-dark" src="/brand-assets/svg/yingwan-brand-dark.svg" alt="" width="32" height="38">
+      <span>{siteName}</span>
+    </a>
+
+    <nav class="nav" aria-label={t.navLabel}>
+      <a href={`${LANGS[lang].path}#projects`}>{t.navProjects}</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+      <a class="lang-toggle" href={otherPath} hreflang={LANGS[other].hreflang} lang={LANGS[other].hreflang} data-lang-link={other}>{t.switchLabel}</a>
+    </div>
+  </div>
+</header>

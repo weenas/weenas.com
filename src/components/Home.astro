@@ -2,6 +2,8 @@
 // The homepage, in either language: src/pages/index.astro (English) and
 // src/pages/zh/index.astro (Chinese).
 import Base from "../layouts/Base.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
 import { PROJECTS } from "../data/projects";
 import { LANGS, SITE, UI, type Lang } from "../data/site";
 
@@ -48,7 +50,7 @@ const jsonLd = {
             alternateName: pt.alternateName,
             url: pt.url,
             description: pt.description,
-            image: abs(p.preview.src),
+            image: abs(p.icon.light),
             applicationCategory: p.applicationCategory,
             operatingSystem: p.operatingSystem,
             ...(p.download ? { downloadUrl: p.download } : {}),
@@ -71,29 +73,11 @@ const jsonLd = {
   alternates
   jsonLd={jsonLd}
 >
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href={path} class="brand" aria-label={siteName}>
-        <img class="brand-icon logo-light" src="/brand-assets/svg/yingwan-brand-light.svg" alt="" width="32" height="38">
-        <img class="brand-icon logo-dark" src="/brand-assets/svg/yingwan-brand-dark.svg" alt="" width="32" height="38">
-        <span>{siteName}</span>
-      </a>
-
-      <nav class="nav" aria-label={t.navLabel}>
-        <a href="#projects">{t.navProjects}</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button"></button>
-        <a class="lang-toggle" href={LANGS[other].path} hreflang={LANGS[other].hreflang} lang={LANGS[other].hreflang} data-lang-link={other}>{t.switchLabel}</a>
-      </div>
-    </div>
-  </header>
+  <Header lang={lang} otherPath={LANGS[other].path} />
 
   <main>
     <section class="hero">
       <div class="container">
-        <p class="eyebrow">{t.studioLabel}</p>
         <h1>{t.heading}</h1>
         <p class="lead">{t.lead}</p>
       </div>
@@ -107,12 +91,6 @@ const jsonLd = {
             const pt = p.text[lang];
             return (
               <article class="project">
-                <figure class="project-preview">
-                  <a href={pt.url} aria-label={pt.previewAlt}>
-                    <img src={p.preview.src} alt={pt.previewAlt} width="1600" height="900" loading="lazy">
-                  </a>
-                  <figcaption>{pt.previewCaption}</figcaption>
-                </figure>
                 <div class="project-head">
                   <div class={`project-logo project-logo--${p.id}`} style={`--logo-bg: ${p.tile.light}; --logo-bg-dark: ${p.tile.dark}`}>
                     <img class="logo-light" src={p.icon.light} alt={pt.name} width="48" height="48" loading="lazy">
@@ -123,7 +101,6 @@ const jsonLd = {
                     <p class="project-tagline">{pt.tagline}</p>
                   </div>
                 </div>
-                <p class="project-status"><span aria-hidden="true"></span>{pt.status}</p>
                 <p class="project-desc">{pt.description}</p>
                 <ul class="tags">
                   {pt.tags.map((tag) => <li>{tag}</li>)}
@@ -141,16 +118,7 @@ const jsonLd = {
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteName}. {t.rights}</p>
-      <div class="footer-links">
-        <a href={lang === "zh" ? "/zh/privacy/" : "/privacy/"}>{t.privacy}</a>
-        <a href={lang === "zh" ? "/zh/terms/" : "/terms/"}>{t.terms}</a>
-        <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
-      </div>
-    </div>
-  </footer>
+  <Footer lang={lang} />
 
   <script src="../scripts/main.js"></script>
 </Base>
