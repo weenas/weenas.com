@@ -4,23 +4,20 @@
       <stop offset="0" stop-color="#0b1830"/>
       <stop offset="1" stop-color="#211638"/>
     </linearGradient>
-    <radialGradient id="glow" cx=".88" cy=".08" r=".9">
+    <radialGradient id="glow" cx=".5" cy=".12" r=".85">
       <stop offset="0" stop-color="#295078" stop-opacity=".6"/>
       <stop offset="1" stop-color="#211638" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#background)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <g transform="translate(92 96) scale(.65)">
+  <g transform="translate(449 38) scale(1.18)">
     <g transform="translate(28 -7)">
       <path fill="#FFFFFF" d="M28 34H62L100 91L138 34H172L116 116V141H84V116Z"/>
       <path fill="#56BDD8" d="M86 163H114V187L153 236H122L100 208L78 236H47L86 187Z"/>
       <path fill="#56BDD8" d="M30 150H170V154H30Z"/>
     </g>
   </g>
-  <text x="258" y="221" fill="#f5f2ff" font-family="Arial, 'PingFang SC', sans-serif" font-size="86" font-weight="700">Yingwan <tspan fill="#79D9F7">映湾</tspan></text>
-  <text x="96" y="365" fill="#f5f2ff" font-family="Arial, 'PingFang SC', sans-serif" font-size="43" font-weight="600">映湾投屏 · 映湾桌面 · 游乐湾</text>
-  <text x="96" y="430" fill="#c8c4d5" font-family="Arial, sans-serif" font-size="26">castbay · castbay tv launcher · gamebay</text>
-  <path d="M96 510h1008" stroke="#79D9F7" stroke-opacity=".32" stroke-width="2"/>
-  <text x="96" y="563" fill="#b6b2c4" font-family="Arial, sans-serif" font-size="24">yingwan.net</text>
+  <text x="600" y="465" text-anchor="middle" fill="#f5f2ff" font-family="'Noto Sans CJK SC', sans-serif" font-size="130" font-weight="700">映湾</text>
+  <text x="600" y="545" text-anchor="middle" fill="#79D9F7" font-family="Jost, Arial, sans-serif" font-size="46" font-weight="600">Yingwan</text>
 </svg>
