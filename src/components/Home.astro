@@ -2,10 +2,10 @@
 // The homepage, in either language: src/pages/index.astro (English) and
 // src/pages/zh/index.astro (Chinese).
 import Base from "../layouts/Base.astro";
-import Footer from "./Footer.astro";
-import Header from "./Header.astro";
 import { PROJECTS } from "../data/projects";
 import { LANGS, SITE, UI, type Lang } from "../data/site";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
 
 interface Props { lang: Lang }
 
@@ -50,7 +50,7 @@ const jsonLd = {
             alternateName: pt.alternateName,
             url: pt.url,
             description: pt.description,
-            image: abs(p.icon.light),
+            image: abs(p.preview.src),
             applicationCategory: p.applicationCategory,
             operatingSystem: p.operatingSystem,
             ...(p.download ? { downloadUrl: p.download } : {}),
@@ -78,6 +78,7 @@ const jsonLd = {
   <main>
     <section class="hero">
       <div class="container">
+        <p class="eyebrow">{t.studioLabel}</p>
         <h1>{t.heading}</h1>
         <p class="lead">{t.lead}</p>
       </div>
@@ -91,6 +92,12 @@ const jsonLd = {
             const pt = p.text[lang];
             return (
               <article class="project">
+                <figure class="project-preview">
+                  <a href={pt.url} aria-label={pt.previewAlt}>
+                    <img src={p.preview.src} alt={pt.previewAlt} width="1600" height="900" loading="lazy">
+                  </a>
+                  <figcaption>{pt.previewCaption}</figcaption>
+                </figure>
                 <div class="project-head">
                   <div class={`project-logo project-logo--${p.id}`} style={`--logo-bg: ${p.tile.light}; --logo-bg-dark: ${p.tile.dark}`}>
                     <img class="logo-light" src={p.icon.light} alt={pt.name} width="48" height="48" loading="lazy">
@@ -101,6 +108,7 @@ const jsonLd = {
                     <p class="project-tagline">{pt.tagline}</p>
                   </div>
                 </div>
+                <p class="project-status"><span aria-hidden="true"></span>{pt.status}</p>
                 <p class="project-desc">{pt.description}</p>
                 <ul class="tags">
                   {pt.tags.map((tag) => <li>{tag}</li>)}
