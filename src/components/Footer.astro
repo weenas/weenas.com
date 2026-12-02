@@ -1,0 +1,22 @@
+---
+// Shared site footer, used by the homepage and the legal pages alike.
+import { SITE, UI, type Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const siteName = SITE.name[lang];
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteName}. {t.rights}</p>
+    <div class="footer-links">
+      <a href={lang === "zh" ? "/zh/privacy/" : "/privacy/"}>{t.privacy}</a>
+      <a href={lang === "zh" ? "/zh/terms/" : "/terms/"}>{t.terms}</a>
+      <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+    </div>
+  </div>
+</footer>

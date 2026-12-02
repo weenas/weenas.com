@@ -4,6 +4,8 @@
 import Base from "../layouts/Base.astro";
 import { PROJECTS } from "../data/projects";
 import { LANGS, SITE, UI, type Lang } from "../data/site";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
 
 interface Props { lang: Lang }
 
@@ -71,24 +73,7 @@ const jsonLd = {
   alternates
   jsonLd={jsonLd}
 >
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href={path} class="brand" aria-label={siteName}>
-        <img class="brand-icon logo-light" src="/brand-assets/svg/yingwan-brand-light.svg" alt="" width="32" height="38">
-        <img class="brand-icon logo-dark" src="/brand-assets/svg/yingwan-brand-dark.svg" alt="" width="32" height="38">
-        <span>{siteName}</span>
-      </a>
-
-      <nav class="nav" aria-label={t.navLabel}>
-        <a href="#projects">{t.navProjects}</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button"></button>
-        <a class="lang-toggle" href={LANGS[other].path} hreflang={LANGS[other].hreflang} lang={LANGS[other].hreflang} data-lang-link={other}>{t.switchLabel}</a>
-      </div>
-    </div>
-  </header>
+  <Header lang={lang} otherPath={LANGS[other].path} />
 
   <main>
     <section class="hero">
@@ -141,16 +126,7 @@ const jsonLd = {
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteName}. {t.rights}</p>
-      <div class="footer-links">
-        <a href={lang === "zh" ? "/zh/privacy/" : "/privacy/"}>{t.privacy}</a>
-        <a href={lang === "zh" ? "/zh/terms/" : "/terms/"}>{t.terms}</a>
-        <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
-      </div>
-    </div>
-  </footer>
+  <Footer lang={lang} />
 
   <script src="../scripts/main.js"></script>
 </Base>
