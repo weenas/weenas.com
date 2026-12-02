@@ -137,6 +137,8 @@ const jsonLd = {
     <div class="container footer-inner">
       <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteName}. {t.rights}</p>
       <div class="footer-links">
+        <a href={lang === "zh" ? "/zh/privacy/" : "/privacy/"}>{t.privacy}</a>
+        <a href={lang === "zh" ? "/zh/terms/" : "/terms/"}>{t.terms}</a>
         <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
       </div>
     </div>

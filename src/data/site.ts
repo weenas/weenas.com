@@ -8,7 +8,7 @@ export const SITE = {
   ogImage: { path: "/assets/img/og-image.png", width: 1200, height: 630 },
   logo: "/brand-assets/svg/yingwan-brand-light.svg",
   // Bump when the page content changes; used as <lastmod> in the sitemap.
-  updated: "2026-11-30",
+  updated: "2026-12-02",
 };
 
 export type Lang = "en" | "zh";
@@ -32,6 +32,10 @@ export const UI = {
     lead: "Thoughtful software for screens, homes and play.",
     rights: "All rights reserved.",
     contact: "Contact",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    legalUpdated: "Last updated: ",
+    backHome: "Back to home",
     switchTo: "zh" as Lang,
     switchLabel: "中文",
   },
@@ -46,6 +50,10 @@ export const UI = {
     lead: "为屏幕、家庭与游玩打造的软件。",
     rights: "保留所有权利。",
     contact: "联系邮箱",
+    privacy: "隐私政策",
+    terms: "服务条款",
+    legalUpdated: "最后更新：",
+    backHome: "返回首页",
     switchTo: "en" as Lang,
     switchLabel: "English",
   },

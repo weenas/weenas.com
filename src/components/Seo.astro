@@ -1,6 +1,8 @@
 ---
 // <head> tags for search engines and share cards. Pages with a version in
 // each language pass `alternates` so every version lists all of them (hreflang).
+// By default the alternates point at the homepage in each language; pages that
+// exist in both languages pass `alternatePaths` with this page's path per language.
 import { DEFAULT_LANG, LANGS, SITE, type Lang } from "../data/site";
 
 interface Props {
@@ -11,15 +13,17 @@ interface Props {
   ogDescription?: string;
   ogImageAlt: string;
   alternates?: boolean;
+  alternatePaths?: Partial<Record<Lang, string>>;
   noindex?: boolean;
   jsonLd?: object;
 }
 
-const { lang, title, description, path, ogDescription = description, ogImageAlt, alternates = false, noindex = false, jsonLd } = Astro.props;
+const { lang, title, description, path, ogDescription = description, ogImageAlt, alternates = false, alternatePaths, noindex = false, jsonLd } = Astro.props;
 const abs = (p: string) => new URL(p, SITE.url).href;
 const canonical = abs(path);
 const ogImage = abs(SITE.ogImage.path);
 const others = (Object.keys(LANGS) as Lang[]).filter((l) => l !== lang);
+const altPath = (l: Lang) => alternatePaths?.[l] ?? LANGS[l].path;
 ---
 <title>{title}</title>
 <meta name="description" content={description}>
@@ -28,9 +32,9 @@ const others = (Object.keys(LANGS) as Lang[]).filter((l) => l !== lang);
   : <meta name="robots" content="index, follow, max-image-preview:large">}
 {!noindex && <link rel="canonical" href={canonical}>}
 {alternates && (Object.keys(LANGS) as Lang[]).map((l) => (
-  <link rel="alternate" hreflang={LANGS[l].hreflang} href={abs(LANGS[l].path)}>
+  <link rel="alternate" hreflang={LANGS[l].hreflang} href={abs(altPath(l))}>
 ))}
-{alternates && <link rel="alternate" hreflang="x-default" href={abs(LANGS[DEFAULT_LANG].path)}>}
+{alternates && <link rel="alternate" hreflang="x-default" href={abs(altPath(DEFAULT_LANG))}>}
 <link rel="sitemap" href="/sitemap.xml">
 
 <meta property="og:type" content="website">
