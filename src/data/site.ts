@@ -7,8 +7,10 @@ export const SITE = {
   themeColor: "#211638",
   ogImage: { path: "/assets/img/og-image.png?v=2", width: 1200, height: 630 },
   logo: "/brand-assets/svg/yingwan-brand-light.svg",
+  icp: "蜀ICP备2026077543号",
+  icpUrl: "https://beian.miit.gov.cn/",
   // Bump when the page content changes; used as <lastmod> in the sitemap.
-  updated: "2026-12-02",
+  updated: "2026-12-04",
 };
 
 export type Lang = "en" | "zh";

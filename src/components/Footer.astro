@@ -16,6 +16,7 @@ const siteName = SITE.name[lang];
     <div class="footer-links">
       <a href={lang === "zh" ? "/zh/privacy/" : "/privacy/"}>{t.privacy}</a>
       <a href={lang === "zh" ? "/zh/terms/" : "/terms/"}>{t.terms}</a>
+      <a href={SITE.icpUrl} target="_blank" rel="noopener">{SITE.icp}</a>
       <span>{t.contact}{lang === "zh" ? "：" : ": "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
     </div>
   </div>
