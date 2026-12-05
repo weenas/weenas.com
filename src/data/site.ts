@@ -10,7 +10,7 @@ export const SITE = {
   icp: "蜀ICP备2026077543号",
   icpUrl: "https://beian.miit.gov.cn/",
   // Bump when the page content changes; used as <lastmod> in the sitemap.
-  updated: "2026-12-04",
+  updated: "2026-12-05",
 };
 
 export type Lang = "en" | "zh";
@@ -25,8 +25,8 @@ export const DEFAULT_LANG: Lang = "en";
 export const UI = {
   en: {
     title: "Yingwan — Independent Software Studio",
-    description: "Yingwan is an independent software studio building thoughtful products for Android TV, shared screens, and play.",
-    ogDescription: "Independent software, made with care. From TV casting and home screens to games for the big screen.",
+    description: "Yingwan is an independent software studio building CastBay for Android TV, Yingwan Desktop, cadb (a lightweight C11 ADB client library), and GameBay.",
+    ogDescription: "Independent software, made with care: TV casting, a home screen, a C11 ADB library, and games for the big screen.",
     ogImageAlt: "Yingwan independent software studio and its screen casting, TV launcher, and game platform",
     navLabel: "Main",
     navProjects: "Projects",
@@ -44,8 +44,8 @@ export const UI = {
   },
   zh: {
     title: "映湾 — 独立软件工作室",
-    description: "映湾是一间独立软件工作室，专注打造电视投屏、电视桌面和大屏游戏产品。",
-    ogDescription: "独立开发，用心打磨。从电视投屏、桌面，到能在大屏上玩的游戏。",
+    description: "映湾是一间独立软件工作室，打造映湾投屏、映湾桌面、轻量 C11 ADB 客户端库 cadb 和游乐湾。",
+    ogDescription: "独立开发，用心打磨：电视投屏、电视桌面、C11 ADB 客户端库和大屏游戏。",
     ogImageAlt: "映湾独立软件工作室及其电视投屏、桌面和游戏产品",
     navLabel: "主导航",
     navProjects: "项目",
