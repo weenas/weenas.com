@@ -19,7 +19,7 @@
 - 浏览器 favicon 按操作系统深浅色方案使用对应 SVG、PNG 与 ICO。
 - iOS 主屏幕使用 `web/apple-touch-icon-180.png`；PWA 清单使用 `web/icon-192.png` 和 `web/icon-512.png`。
 - Open Graph / Twitter 分享图使用 `../assets/img/yingwan-og.svg` 的图形与排版，并由 `../assets/img/og-image.png` 提供 PNG。
-- CastBay、GameBay 和映湾桌面自己的产品图标存放在 `public/assets/img/projects/`，不属于公司 Logo。
+- CastBay、映湾桌面和 cadb 自己的产品图标存放在 `public/assets/img/projects/`，不属于公司 Logo。
 
 ## 设计颜色
 
