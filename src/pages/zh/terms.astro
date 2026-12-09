@@ -1,5 +1,6 @@
 ---
 import Legal from "../../components/Legal.astro";
+import { SITE } from "../../data/site";
 ---
 <Legal
   lang="zh"
@@ -7,7 +8,7 @@ import Legal from "../../components/Legal.astro";
   description="使用成都映湾科技有限公司应用与网站的条款。"
   path="/zh/terms/"
   otherPath="/terms/"
-  updated="2026年12月2日"
+  updated="2026年12月9日"
 >
   <p>本服务条款（“本条款”）适用于您对映湾投屏（CastBay）、映湾桌面（CastBay TV launcher）和映湾电脑端（CastBay for PC）等应用，以及本网站（合称“服务”）的使用。服务由成都映湾科技有限公司（“映湾”、“我们”）提供。使用服务即表示您同意本条款；如果您不同意，请不要使用服务。</p>
 
@@ -47,5 +48,5 @@ import Legal from "../../components/Legal.astro";
   <p>本条款适用中华人民共和国法律。因本条款产生的争议，提交成都映湾科技有限公司住所地有管辖权的人民法院解决。</p>
 
   <h2>联系我们</h2>
-  <p>成都映湾科技有限公司<br>四川省成都市青羊区百花潭路8号4层407室<br><a href="mailto:public@yingwan.net">public@yingwan.net</a></p>
+  <p>成都映湾科技有限公司<br>四川省成都市青羊区百花潭路8号4层407室<br><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
 </Legal>
