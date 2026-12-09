@@ -1,0 +1,124 @@
+/* 映湾统一视觉 token v1 (2026-12-09)
+ * 规范全文见 ../docs/visual-style-v1.md。
+ * 各站只引用、不 fork；要改先改规范，再发新版本。
+ * 变更记录：
+ * - v1：初版。品牌色取自公司首页、电视助手 logo、博客头像实测采样。
+ */
+
+:root {
+  /* 品牌色 */
+  --weenas-ink: #211638;
+  --weenas-primary: #254f97;
+  --weenas-primary-hover: #1e4080;
+  --weenas-primary-pressed: #18336a;
+  --weenas-accent: #79d9f7;
+  --weenas-teal: #1b769e;
+  --weenas-green: #00b4a0;
+  --weenas-gradient-brand: linear-gradient(135deg, #254f97, #1b769e 55%, #00b4a0);
+
+  /* 中性色（浅色） */
+  --weenas-text: #1d1725;
+  --weenas-text-secondary: #625b6e;
+  --weenas-text-muted: #8a8198;
+  --weenas-page: #f3f6f8;
+  --weenas-surface: #ffffff;
+  --weenas-surface-muted: #f7f3ff;
+  --weenas-surface-soft: #f5f0ff;
+  --weenas-border: #e8e2ed;
+  --weenas-border-strong: #d5cbe0;
+
+  /* 语义色 */
+  --weenas-success: #0e8a6e;
+  --weenas-warning: #d97706;
+  --weenas-danger: #dc2626;
+  --weenas-info: #254f97;
+
+  /* 焦点 */
+  --weenas-focus: #254f97;
+
+  /* 字体 */
+  --weenas-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* 字号 / 行高 */
+  --weenas-text-display: 28px;
+  --weenas-text-h1: 22px;
+  --weenas-text-h2: 18px;
+  --weenas-text-body: 15px;
+  --weenas-text-small: 13px;
+  --weenas-text-caption: 12px;
+  --weenas-line-display: 34px;
+  --weenas-line-h1: 30px;
+  --weenas-line-h2: 26px;
+  --weenas-line-body: 24px;
+  --weenas-line-small: 20px;
+  --weenas-line-caption: 18px;
+
+  /* 圆角 */
+  --weenas-radius-sm: 6px;
+  --weenas-radius-md: 10px;
+  --weenas-radius-lg: 14px;
+  --weenas-radius-pill: 999px;
+
+  /* 间距 */
+  --weenas-space-1: 4px;
+  --weenas-space-2: 8px;
+  --weenas-space-3: 12px;
+  --weenas-space-4: 16px;
+  --weenas-space-5: 24px;
+  --weenas-space-6: 32px;
+  --weenas-space-7: 48px;
+
+  /* 阴影 */
+  --weenas-shadow-sm: 0 1px 2px rgba(33, 22, 56, 0.08);
+  --weenas-shadow-md: 0 4px 16px rgba(33, 22, 56, 0.10);
+  --weenas-shadow-lg: 0 12px 32px rgba(33, 22, 56, 0.14);
+
+  /* 布局 */
+  --weenas-content-marketing: 1120px;
+  --weenas-content-admin: 1280px;
+  --weenas-card-auth: 440px;
+  --weenas-header-height: 56px;
+  --weenas-control-height: 44px;
+}
+
+[data-theme="dark"] {
+  --weenas-ink: #edeaf6;
+  --weenas-text: #f2f5fa;
+  --weenas-text-secondary: #a8b3c7;
+  --weenas-text-muted: #7d8aa3;
+  --weenas-page: #0b1220;
+  --weenas-surface: #141e31;
+  --weenas-surface-muted: #1b2942;
+  --weenas-surface-soft: #1b2942;
+  --weenas-border: rgba(255, 255, 255, 0.12);
+  --weenas-border-strong: rgba(255, 255, 255, 0.2);
+  --weenas-primary: #5b8def;
+  --weenas-primary-hover: #7aa5f5;
+  --weenas-primary-pressed: #3f74e0;
+  --weenas-focus: #79d9f7;
+  --weenas-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --weenas-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --weenas-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --weenas-ink: #edeaf6;
+    --weenas-text: #f2f5fa;
+    --weenas-text-secondary: #a8b3c7;
+    --weenas-text-muted: #7d8aa3;
+    --weenas-page: #0b1220;
+    --weenas-surface: #141e31;
+    --weenas-surface-muted: #1b2942;
+    --weenas-surface-soft: #1b2942;
+    --weenas-border: rgba(255, 255, 255, 0.12);
+    --weenas-border-strong: rgba(255, 255, 255, 0.2);
+    --weenas-primary: #5b8def;
+    --weenas-primary-hover: #7aa5f5;
+    --weenas-primary-pressed: #3f74e0;
+    --weenas-focus: #79d9f7;
+    --weenas-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --weenas-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --weenas-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+}
