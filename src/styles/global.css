@@ -1,10 +1,10 @@
 :root {
   --bg: #fcfbfd;
   --bg-alt: #f5f2f8;
-  --surface: #ffffff;
-  --text: #211638;
-  --muted: #625b6e;
-  --border: #e8e2ed;
+  --surface: var(--weenas-surface);
+  --text: var(--weenas-ink);
+  --muted: var(--weenas-text-secondary);
+  --border: var(--weenas-border);
   --primary: #493665;
   --primary-hover: #211638;
   --accent: #c46b39;
@@ -70,7 +70,7 @@ p { margin: 0 0 1em; }
 
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: var(--weenas-content-marketing);
   margin: 0 auto;
   padding: 0 16px;
 }
