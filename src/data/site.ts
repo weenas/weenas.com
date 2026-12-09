@@ -10,7 +10,7 @@ export const SITE = {
   icp: "蜀ICP备2026077543号",
   icpUrl: "https://beian.miit.gov.cn/",
   // Bump when the page content changes; used as <lastmod> in the sitemap.
-  updated: "2026-12-05",
+  updated: "2026-12-09",
 };
 
 export type Lang = "en" | "zh";
@@ -25,14 +25,14 @@ export const DEFAULT_LANG: Lang = "en";
 export const UI = {
   en: {
     title: "Yingwan — Independent Software Studio",
-    description: "Yingwan is an independent software studio building CastBay for Android TV, Yingwan Desktop, cadb (a lightweight C11 ADB client library), and GameBay.",
-    ogDescription: "Independent software, made with care: TV casting, a home screen, a C11 ADB library, and games for the big screen.",
-    ogImageAlt: "Yingwan independent software studio and its screen casting, TV launcher, and game platform",
+    description: "Yingwan is an independent software studio building CastBay for Android TV, Yingwan Desktop, and cadb, a lightweight C11 ADB client library.",
+    ogDescription: "Independent software, made with care: TV casting, a home screen, and a C11 ADB library.",
+    ogImageAlt: "Yingwan independent software studio",
     navLabel: "Main",
     navProjects: "Projects",
     studioLabel: "Independent software studio",
     heading: "Small software, made with care.",
-    lead: "From screen casting and TV home screens to games you can play on the big screen.",
+    lead: "From screen casting and TV home screens to lightweight developer tools.",
     rights: "All rights reserved.",
     contact: "Contact",
     privacy: "Privacy Policy",
@@ -44,14 +44,14 @@ export const UI = {
   },
   zh: {
     title: "映湾 — 独立软件工作室",
-    description: "映湾是一间独立软件工作室，打造映湾投屏、映湾桌面、轻量 C11 ADB 客户端库 cadb 和游乐湾。",
-    ogDescription: "独立开发，用心打磨：电视投屏、电视桌面、C11 ADB 客户端库和大屏游戏。",
-    ogImageAlt: "映湾独立软件工作室及其电视投屏、桌面和游戏产品",
+    description: "映湾是一间独立软件工作室，打造映湾投屏、映湾桌面和轻量 C11 ADB 客户端库 cadb。",
+    ogDescription: "独立开发，用心打磨：电视投屏、电视桌面和 C11 ADB 客户端库。",
+    ogImageAlt: "映湾独立软件工作室",
     navLabel: "主导航",
     navProjects: "项目",
     studioLabel: "独立软件工作室",
     heading: "做小而用心的软件。",
-    lead: "从电视投屏、桌面，到能在大屏上玩的游戏。",
+    lead: "从电视投屏、电视桌面，到轻量开发工具。",
     rights: "保留所有权利。",
     contact: "联系邮箱",
     privacy: "隐私政策",
