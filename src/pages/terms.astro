@@ -1,5 +1,6 @@
 ---
 import Legal from "../components/Legal.astro";
+import { SITE } from "../data/site";
 ---
 <Legal
   lang="en"
@@ -7,7 +8,7 @@ import Legal from "../components/Legal.astro";
   description="The terms for using the apps and website of Chengdu Yingwan Technology Co., Ltd."
   path="/terms/"
   otherPath="/zh/terms/"
-  updated="December 2, 2026"
+  updated="December 9, 2026"
 >
   <p>These Terms of Service ("Terms") govern your use of the apps 映湾投屏 (CastBay), 映湾桌面 (CastBay TV launcher) and 映湾电脑端 (CastBay for PC), and this website (together, the "Services"), provided by Chengdu Yingwan Technology Co., Ltd. ("Yingwan", "we", "us"). By using the Services, you agree to these Terms. If you do not agree, do not use the Services.</p>
 
@@ -47,5 +48,5 @@ import Legal from "../components/Legal.astro";
   <p>These Terms are governed by the laws of the People's Republic of China. Any dispute arising from these Terms will be submitted to the people's court at the domicile of Chengdu Yingwan Technology Co., Ltd.</p>
 
   <h2>Contact</h2>
-  <p>Chengdu Yingwan Technology Co., Ltd.<br>Room 407, 4th Floor, No. 8 Baihuatan Road, Qingyang District, Chengdu, Sichuan, China<br><a href="mailto:public@yingwan.net">public@yingwan.net</a></p>
+  <p>Chengdu Yingwan Technology Co., Ltd.<br>Room 407, 4th Floor, No. 8 Baihuatan Road, Qingyang District, Chengdu, Sichuan, China<br><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
 </Legal>

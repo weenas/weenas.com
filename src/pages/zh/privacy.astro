@@ -1,5 +1,6 @@
 ---
 import Legal from "../../components/Legal.astro";
+import { SITE } from "../../data/site";
 ---
 <Legal
   lang="zh"
@@ -7,7 +8,7 @@ import Legal from "../../components/Legal.astro";
   description="成都映湾科技有限公司如何处理其应用与本网站中的信息。"
   path="/zh/privacy/"
   otherPath="/privacy/"
-  updated="2026年12月2日"
+  updated="2026年12月9日"
 >
   <p>成都映湾科技有限公司（“映湾”、“我们”）提供映湾投屏（CastBay）、映湾桌面（CastBay TV launcher）和映湾电脑端（CastBay for PC）等应用，以及本网站。本隐私政策说明我们收集哪些信息、如何使用这些信息，以及您可以做出的选择。本政策适用于上述应用与本网站；另有专门政策的产品或服务以该政策为准。</p>
   <p>我们不出售您的个人信息，也不会将个人信息用于广告。</p>
@@ -33,10 +34,10 @@ import Legal from "../../components/Legal.astro";
   <p>诊断报告最多保留 90 天。账号信息在账号有效期内保留，注销账号后删除。您发来的信件仅在回复所需的时间内保留。服务器日志为安全与运行所需保留较短时间。</p>
 
   <h2>您的权利</h2>
-  <p>根据《中华人民共和国个人信息保护法》等适用法律，您有权了解、查阅、更正或删除您的个人信息，在以同意为处理依据时撤回同意。如需行使权利，请写信至 <a href="mailto:public@yingwan.net">public@yingwan.net</a>，我们会在合理时间内回复。注销可选服务的账号，即可删除为该服务保存的信息。</p>
+  <p>根据《中华人民共和国个人信息保护法》等适用法律，您有权了解、查阅、更正或删除您的个人信息，在以同意为处理依据时撤回同意。如需行使权利，请写信至 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>，我们会在合理时间内回复。注销可选服务的账号，即可删除为该服务保存的信息。</p>
 
   <h2>未成年人保护</h2>
-  <p>我们的应用与网站面向一般公众。我们不会主动收集未满 14 周岁未成年人的个人信息。如果您认为未成年人提供了个人信息，请写信至 <a href="mailto:public@yingwan.net">public@yingwan.net</a>，我们会将其删除。</p>
+  <p>我们的应用与网站面向一般公众。我们不会主动收集未满 14 周岁未成年人的个人信息。如果您认为未成年人提供了个人信息，请写信至 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>，我们会将其删除。</p>
 
   <h2>信息安全</h2>
   <p>我们采取合理的技术与组织措施保护个人信息，包括加密传输与访问控制。任何传输或存储方式都不是绝对安全的，我们无法保证绝对的安全。</p>
@@ -48,5 +49,5 @@ import Legal from "../../components/Legal.astro";
   <p>我们可能不时更新本政策。新版本将发布于本页并标注新的生效日期。如变更对我们处理您信息的方式有实质影响，我们会在本页注明。</p>
 
   <h2>联系我们</h2>
-  <p>成都映湾科技有限公司<br>四川省成都市青羊区百花潭路8号4层407室<br><a href="mailto:public@yingwan.net">public@yingwan.net</a></p>
+  <p>成都映湾科技有限公司<br>四川省成都市青羊区百花潭路8号4层407室<br><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
 </Legal>

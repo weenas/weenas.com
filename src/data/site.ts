@@ -3,7 +3,7 @@
 export const SITE = {
   url: "https://yingwan.net",
   name: { en: "Yingwan", zh: "映湾" },
-  email: "public@yingwan.net",
+  email: "hello@yingwan.net",
   themeColor: "#211638",
   ogImage: { path: "/assets/img/og-image.png?v=2", width: 1200, height: 630 },
   logo: "/brand-assets/svg/yingwan-brand-light.svg",

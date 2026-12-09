@@ -1,5 +1,6 @@
 ---
 import Legal from "../components/Legal.astro";
+import { SITE } from "../data/site";
 ---
 <Legal
   lang="en"
@@ -7,7 +8,7 @@ import Legal from "../components/Legal.astro";
   description="How Chengdu Yingwan Technology Co., Ltd. handles information in its apps and on this website."
   path="/privacy/"
   otherPath="/zh/privacy/"
-  updated="December 2, 2026"
+  updated="December 9, 2026"
 >
   <p>Chengdu Yingwan Technology Co., Ltd. ("Yingwan", "we", "us") provides the apps 映湾投屏 (CastBay), 映湾桌面 (CastBay TV launcher) and 映湾电脑端 (CastBay for PC), and this website. This Privacy Policy explains what information we collect, how we use it, and the choices you have. It applies to those apps and this website; products or services with their own policy are governed by that policy instead.</p>
   <p>We do not sell your personal information, and we do not use it for advertising.</p>
@@ -33,10 +34,10 @@ import Legal from "../components/Legal.astro";
   <p>Diagnostics reports are kept for up to 90 days. Account information is kept while your account is active and deleted when you delete your account. Messages you send us are kept only as long as needed to respond. Server logs are kept for a short period for security and operation.</p>
 
   <h2>Your rights</h2>
-  <p>Under the Personal Information Protection Law of the People's Republic of China and other applicable law, you may ask to know, access, correct, or delete your personal information, and to withdraw consent where processing is based on it. To make a request, write to <a href="mailto:public@yingwan.net">public@yingwan.net</a> and we will respond within a reasonable time. You can also delete your account for an optional service to remove the information stored for it.</p>
+  <p>Under the Personal Information Protection Law of the People's Republic of China and other applicable law, you may ask to know, access, correct, or delete your personal information, and to withdraw consent where processing is based on it. To make a request, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will respond within a reasonable time. You can also delete your account for an optional service to remove the information stored for it.</p>
 
   <h2>Children's privacy</h2>
-  <p>Our apps and website are for a general audience. We do not knowingly collect personal information from children under 14. If you believe a child has provided personal information, write to <a href="mailto:public@yingwan.net">public@yingwan.net</a> and we will delete it.</p>
+  <p>Our apps and website are for a general audience. We do not knowingly collect personal information from children under 14. If you believe a child has provided personal information, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will delete it.</p>
 
   <h2>Security</h2>
   <p>We use reasonable technical and organisational measures to protect personal information, including encrypted connections and access controls. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
@@ -48,5 +49,5 @@ import Legal from "../components/Legal.astro";
   <p>We may update this policy from time to time. The new version will be posted here with a new effective date. If a change materially affects how we handle your information, we will note it here.</p>
 
   <h2>Contact</h2>
-  <p>Chengdu Yingwan Technology Co., Ltd.<br>Room 407, 4th Floor, No. 8 Baihuatan Road, Qingyang District, Chengdu, Sichuan, China<br><a href="mailto:public@yingwan.net">public@yingwan.net</a></p>
+  <p>Chengdu Yingwan Technology Co., Ltd.<br>Room 407, 4th Floor, No. 8 Baihuatan Road, Qingyang District, Chengdu, Sichuan, China<br><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
 </Legal>
