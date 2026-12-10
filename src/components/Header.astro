@@ -30,6 +30,79 @@ const other = t.switchTo;
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button"></button>
       <a class="lang-toggle" href={otherPath} hreflang={LANGS[other].hreflang} lang={LANGS[other].hreflang} data-lang-link={other}>{t.switchLabel}</a>
+      <a class="account-login" id="account-login" href={`https://id.weenas.com/?return_to=${encodeURIComponent(`https://weenas.com${LANGS[lang].path}`)}`}>{lang === "zh" ? "登录" : "Sign in"}</a>
+      <div class="account-chip" id="account-chip" hidden>
+        <button class="account-trigger" id="account-trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+          <img class="account-avatar" id="account-avatar" alt="" width="24" height="24" hidden>
+          <span class="account-initial" id="account-initial" aria-hidden="true"></span>
+          <span class="account-name" id="account-name"></span>
+        </button>
+        <div class="account-dropdown" id="account-dropdown" role="menu" hidden>
+          <a href="https://id.weenas.com/" target="_blank" rel="noopener noreferrer" role="menuitem">{lang === "zh" ? "个人设置" : "Account settings"}</a>
+          <button id="account-logout" type="button" role="menuitem">{lang === "zh" ? "退出登录" : "Sign out"}</button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
+<script is:inline>
+(() => {
+  const loginEl = document.getElementById("account-login");
+  const chip = document.getElementById("account-chip");
+  const trigger = document.getElementById("account-trigger");
+  const dropdown = document.getElementById("account-dropdown");
+  const avatarImg = document.getElementById("account-avatar");
+  const initialEl = document.getElementById("account-initial");
+  const nameEl = document.getElementById("account-name");
+  const logoutBtn = document.getElementById("account-logout");
+  if (!loginEl || !chip || !trigger || !dropdown) return;
+  const render = (s) => {
+    if (s && s.authenticated) {
+      loginEl.hidden = true;
+      chip.hidden = false;
+      const name = s.displayName || "Account";
+      nameEl.textContent = name;
+      initialEl.textContent = name.trim().charAt(0).toUpperCase() || "W";
+      if (s.picture) {
+        avatarImg.src = s.picture;
+        avatarImg.hidden = false;
+        initialEl.hidden = true;
+      } else {
+        avatarImg.hidden = true;
+        initialEl.hidden = false;
+      }
+    } else {
+      chip.hidden = true;
+      dropdown.hidden = true;
+      loginEl.hidden = false;
+    }
+  };
+  const probe = async () => {
+    try {
+      const r = await fetch("https://id.weenas.com/api/v1/session", { credentials: "include", cache: "no-store" });
+      if (!r.ok) return;
+      render(await r.json());
+    } catch {}
+  };
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = dropdown.hidden;
+    dropdown.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if (!chip.contains(e.target)) {
+      dropdown.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+  logoutBtn?.addEventListener("click", async () => {
+    try { await fetch("https://id.weenas.com/api/v1/auth/logout", { method: "POST", credentials: "include" }); } catch {}
+    render({ authenticated: false });
+  });
+  window.addEventListener("focus", probe);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") probe(); });
+  setInterval(probe, 60000);
+  probe();
+})();
+</script>
