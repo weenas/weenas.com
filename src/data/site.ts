@@ -52,7 +52,7 @@ export const UI = {
     studioLabel: "独立软件工作室",
     heading: "做小而用心的软件。",
     lead: "从电视投屏、电视桌面，到轻量开发工具。",
-    rights: "",
+    rights: "保留所有权利。",
     contact: "联系邮箱",
     privacy: "隐私政策",
     terms: "服务条款",
